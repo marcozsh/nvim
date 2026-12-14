@@ -181,21 +181,29 @@ require("lazy").setup({
       -- The new nvim-treesitter doesn't use require('nvim-treesitter.configs')
       -- Instead, it works directly with Neovim's built-in treesitter
       
-      -- Enable treesitter highlighting automatically for common filetypes
+      -- Activa highlighting de Treesitter en todos los filetypes que tengan parser
       vim.api.nvim_create_autocmd('FileType', {
         pattern = {
-          'lua',
-          'vim',
-          'vimdoc',
-          'javascript',
-          'typescript',
-          'typescriptreact',
-          'javascriptreact',
-          'python',
-          'go',
-          'html',
-          'css',
-        },
+		'vim',
+		'lua',
+		'python',
+		'javascript',
+		'typescript',
+		'html',
+		'css',
+		'json',
+		'markdown',
+		'go',
+		'rust',
+		'java',
+		'c',
+		'cpp',
+		'vue',
+		'svelte',
+		'javascriptreact',
+		'typescriptreact',
+		'angular',
+	},
         callback = function()
           pcall(vim.treesitter.start)
         end,
@@ -212,14 +220,14 @@ require("lazy").setup({
       local ok, treesitter_context = pcall(require, 'treesitter-context')
       if ok then
         treesitter_context.setup {
-          enable = true,
-          multiwindow = false,
-          max_lines = 0,
+          enable = true,          -- Muestra el contexto (función/clase) fijo arriba
+          multiwindow = true,     -- Funciona en todas las ventanas divididas
+          max_lines = 3,          -- Máximo 3 líneas de contexto para no tapar código
           min_window_height = 0,
           line_numbers = true,
           multiline_threshold = 20,
           trim_scope = 'outer',
-          mode = 'cursor',
+          mode = 'cursor',        -- Contexto según la línea donde está el cursor
           separator = nil,
           zindex = 20,
           on_attach = nil,
